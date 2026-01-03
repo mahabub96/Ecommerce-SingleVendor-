@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <script src="../js/admin-guard.js"></script>
+  <style>
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    }
+    .form-card {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="bg-light" style="visibility: hidden; opacity: 0;">
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="products.html">
+        <i class="bi bi-arrow-left"></i> Back to Products
+      </a>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="form-card">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title mb-4">
+            <i class="bi bi-plus-circle"></i> Add New Product
+          </h3>
+
+          <form id="productForm">
+            <div class="mb-3">
+              <label class="form-label">Product Name *</label>
+              <input class="form-control" placeholder="Enter product name" id="name" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price ($) *</label>
+              <input class="form-control" placeholder="0.00" type="number" step="0.01" id="price" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Product Type *</label>
+              <select class="form-select" id="type" onchange="toggleExtraField()">
+                <option value="physical">Physical Product</option>
+                <option value="digital">Digital Product</option>
+              </select>
+            </div>
+
+            <div class="mb-3" id="extraFieldContainer">
+              <label class="form-label" id="extraLabel">Weight (kg)</label>
+              <input class="form-control" placeholder="Enter weight or download link" id="extra">
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i> Save Product
+              </button>
+              <a href="products.html" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleExtraField() {
+      const type = document.getElementById('type').value;
+      const label = document.getElementById('extraLabel');
+      const input = document.getElementById('extra');
+      
+      if (type === 'physical') {
+        label.textContent = 'Weight (kg)';
+        input.placeholder = 'Enter weight in kg';
+        input.type = 'number';
+        input.step = '0.01';
+      } else {
+        label.textContent = 'Download Link';
+        input.placeholder = 'Enter download URL';
+        input.type = 'text';
+      }
+    }
+
+    document.getElementById('productForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const type = document.getElementById('type').value;
+      const body = {
+        name: document.getElementById('name').value,
+        price: parseFloat(document.getElementById('price').value),
+        type: type
+      };
+
+      if (type === 'physical') {
+        body.weight = parseFloat(document.getElementById('extra').value) || 0;
+      } else {
+        body.download_link = document.getElementById('extra').value || '';
+      }
+
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving...';
+
+      fetch('/api/products/store.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        credentials: 'include',
+        body: JSON.stringify(body)
+      })
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to save product');
+        return res.json();
+      })
+      .then(data => {
+        if (data.success) {
+          alert('Product added successfully!');
+          window.location.href = 'products.html';
+        } else {
+          throw new Error(data.message || 'Failed to add product');
+        }
+      })
+      .catch(err => {
+        alert('Failed to add product: ' + err.message);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-save"></i> Save Product';
+      });
+    });
+  </script>
+</body>
+</html>

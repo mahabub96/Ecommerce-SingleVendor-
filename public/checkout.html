@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - E-Commerce</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <script src="js/admin-redirect.js"></script>
+  <script src="js/customer-guard.js"></script>
+  <style>
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    }
+    .payment-option {
+      border: 2px solid #dee2e6;
+      border-radius: 10px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 15px;
+    }
+    .payment-option:hover {
+      border-color: #667eea;
+      background-color: #f8f9fa;
+    }
+    .payment-option.selected {
+      border-color: #667eea;
+      background-color: #e7f1ff;
+    }
+    .btn-place-order {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      padding: 15px 40px;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body class="bg-light" style="visibility: hidden; opacity: 0;">
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="cart.html">
+        <i class="bi bi-arrow-left"></i> Back to Cart
+      </a>
+    </div>
+  </nav>
+
+  <div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title mb-4">
+              <i class="bi bi-credit-card"></i> Checkout
+            </h3>
+
+            <h5 class="mb-3">Select Payment Method</h5>
+
+            <div class="payment-option" onclick="selectPayment('paypal')" id="paypal-option">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-paypal fs-2 text-primary me-3"></i>
+                <div>
+                  <strong>PayPal</strong>
+                  <p class="mb-0 text-muted small">Pay securely with PayPal</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('card')" id="card-option">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-credit-card-2-front fs-2 text-success me-3"></i>
+                <div>
+                  <strong>Credit/Debit Card</strong>
+                  <p class="mb-0 text-muted small">Pay with your card</p>
+                </div>
+              </div>
+            </div>
+
+            <input type="hidden" id="paymentMethod" value="paypal">
+
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-place-order" onclick="placeOrder()">
+                <i class="bi bi-check-circle"></i> Place Order
+              </button>
+              <a href="cart.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Cart
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
